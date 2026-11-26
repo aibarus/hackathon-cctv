@@ -25,8 +25,7 @@ All i18n is kk/ru/en, and Kazakh is the default.
    Browse… button (accept video/*) with drag-and-drop, the file name, size and an upload progress bar.
    On success, set the url to the returned path and show a "Loop video" switch (default on → `options.loop`).
    Keep typing a manual path as an advanced option. Add kk/ru/en strings.
-2. Run the full test suite: `.venv/bin/python -m pytest tests -q`. This was still running when the work was
-   moved, so the result is unknown.
+2. ~~Run tests~~: 235 passed on the old laptop (includes the new upload test). Re-run after the wizard work.
 3. After screenshots: start `.venv/bin/python app.py --headless --engine fake --port 8010 --data <tmpdir>`,
    then POST /api/setup `{username:"admin",password:"admin12345",language:"kk",modules:["yellow_line","parking"]}`,
    add 2–3 cameras, and run
