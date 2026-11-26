@@ -74,16 +74,18 @@ function size(z: Zone): number {
   border-radius: var(--r-m);
 }
 .bay polygon {
-  fill: rgb(245 243 238 / 0.05);
-  stroke: rgb(245 243 238 / 0.7);
-  stroke-width: 2;
+  fill: rgb(255 255 255 / 0.04);
+  stroke: rgb(255 255 255 / 0.55);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  transition: stroke 150ms var(--ease);
 }
 .bay.s-taken polygon {
-  fill: rgb(46 122 71 / 0.45);
+  fill: rgb(48 209 88 / 0.16);
   stroke: var(--frame-ok);
 }
 .bay.s-due polygon {
-  fill: rgb(181 53 42 / 0.45);
+  fill: rgb(255 69 58 / 0.18);
   stroke: var(--frame-due);
 }
 .bay.clickable {
@@ -92,7 +94,7 @@ function size(z: Zone): number {
 .bay.clickable:hover polygon,
 .bay:focus-visible polygon {
   stroke: var(--accent);
-  stroke-width: 4;
+  stroke-width: 3;
 }
 .bay:focus {
   outline: none;
@@ -103,18 +105,19 @@ text {
   pointer-events: none;
 }
 .lbl {
-  font-weight: 700;
-  opacity: 0.85;
+  font-weight: 600;
+  opacity: 0.8;
 }
 .tg {
   font-weight: 500;
 }
 .pl {
   font-family: var(--font-plate);
-  font-weight: 700;
+  font-stretch: condensed;
+  font-weight: 600;
 }
 .amt {
-  font-weight: 800;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .free {

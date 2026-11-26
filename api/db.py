@@ -33,6 +33,25 @@ def create_all(eng: Engine) -> None:
     from . import models  # noqa: F401  (registers platform tables)
 
     SQLModel.metadata.create_all(eng)
+    _add_missing_columns(eng)
+
+
+# Columns added after a release: create_all() does not alter existing tables, so add them in place.
+_LATER_COLUMNS = {"cameras": {"options": "JSON DEFAULT '{}'"}}
+
+
+def _add_missing_columns(eng: Engine) -> None:
+    from sqlalchemy import inspect, text
+
+    insp = inspect(eng)
+    with eng.begin() as conn:
+        for table, cols in _LATER_COLUMNS.items():
+            if not insp.has_table(table):
+                continue
+            have = {c["name"] for c in insp.get_columns(table)}
+            for name, ddl in cols.items():
+                if name not in have:
+                    conn.execute(text(f'ALTER TABLE "{table}" ADD COLUMN "{name}" {ddl}'))
 
 
 @contextmanager

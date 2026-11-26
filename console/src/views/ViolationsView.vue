@@ -356,9 +356,9 @@ const tabs: { key: ViolationStatus | ''; label: string }[] = [
   margin: 0;
   padding: 0;
   overflow-y: auto;
-  border: 1px solid var(--line);
   border-radius: var(--r-m);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 .vrow {
   display: flex;
@@ -413,9 +413,9 @@ const tabs: { key: ViolationStatus | ''; label: string }[] = [
 .review {
   min-width: 0;
   padding: 16px;
-  border: 1px solid var(--line);
   border-radius: var(--r-m);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 .nosel {
   padding: 40px 0;
@@ -524,7 +524,7 @@ figcaption {
 }
 .kv .big dd {
   font-size: var(--fs-xl);
-  font-weight: 700;
+  font-weight: 600;
 }
 .fine dd {
   display: flex;

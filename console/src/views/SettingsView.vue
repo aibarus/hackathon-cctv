@@ -146,7 +146,7 @@ fieldset {
   gap: 10px;
 }
 legend {
-  font-weight: 650;
+  font-weight: 600;
   font-size: var(--fs-l);
   padding-bottom: 10px;
 }

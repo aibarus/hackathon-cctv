@@ -117,9 +117,9 @@ async function submit(): Promise<void> {
   flex-direction: column;
   gap: 14px;
   padding: 22px;
-  border: 1px solid var(--line);
   border-radius: var(--r-m);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 .head {
   display: flex;
@@ -144,7 +144,7 @@ async function submit(): Promise<void> {
 }
 legend {
   padding: 0 0 6px;
-  font-weight: 650;
+  font-weight: 600;
 }
 .two {
   display: grid;

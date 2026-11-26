@@ -80,7 +80,7 @@ async function closeNow(): Promise<void> {
         </div>
 
         <div class="plate-row">
-          <PlateText :plate="ses.plate" size="l" />
+          <PlateText :plate="ses.plate" size="l" :review="!ses.exit_ts || ses.amount_kzt > 0" />
           <button v-if="s.canAct && !editing" class="btn btn-s" type="button" @click="editing = true; plate = ses.plate === 'NA' ? '' : ses.plate">
             <Icon name="edit" :size="14" />{{ t('plate.edit') }}
           </button>
@@ -123,8 +123,8 @@ async function closeNow(): Promise<void> {
 .photos {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-bottom: 14px;
+  gap: 10px;
+  margin-bottom: 18px;
 }
 figure {
   margin: 0;
@@ -140,6 +140,9 @@ figure img,
   place-items: center;
   color: var(--muted);
 }
+figcaption {
+  margin-top: 4px;
+}
 .plate-row {
   display: flex;
   align-items: center;
@@ -147,34 +150,39 @@ figure img,
   flex-wrap: wrap;
 }
 .na-note {
-  margin-top: 6px;
-  color: var(--due);
+  margin-top: 8px;
+  color: var(--muted);
 }
 .edit {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
+  gap: 8px;
+  margin-top: 10px;
 }
 .plate-input {
-  width: 160px;
+  width: 170px;
   font-family: var(--font-plate);
+  font-stretch: condensed;
   text-transform: uppercase;
 }
 .desc {
-  margin: 8px 0 12px;
-  color: var(--ink-2);
+  margin: 10px 0 16px;
+  color: var(--muted);
 }
 .lines {
-  margin: 0 0 10px;
-  border-top: 1px dashed var(--line-strong);
+  margin: 0 0 12px;
+  padding: 0 14px;
+  border-radius: var(--r-m);
+  background: var(--fill-2);
 }
 .lines div {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  padding: 6px 0;
-  border-bottom: 1px dashed var(--line);
+  padding: 10px 0;
+}
+.lines div + div {
+  border-top: 1px solid var(--line);
 }
 dt {
   color: var(--muted);
@@ -185,7 +193,7 @@ dd {
 }
 .total {
   font-size: var(--fs-l);
-  font-weight: 700;
+  font-weight: 600;
 }
 .total dt {
   color: var(--ink);

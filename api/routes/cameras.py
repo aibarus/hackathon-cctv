@@ -2,7 +2,10 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import re
 import time
+import uuid
+from pathlib import Path
 
 import cv2
 import numpy as np
@@ -41,6 +44,7 @@ class CameraIn(BaseModel):
     enabled: bool = True
     fps_cap: int = 8
     infer_size: int = 640
+    options: dict = Field(default_factory=dict)
 
 
 class CameraTestIn(CameraIn):
@@ -62,6 +66,7 @@ class CameraPatch(BaseModel):
     enabled: bool | None = None
     fps_cap: int | None = None
     infer_size: int | None = None
+    options: dict | None = None
 
 
 class ZoneIn(BaseModel):
@@ -118,7 +123,7 @@ async def test_camera(body: CameraTestIn, ctx: AppContext = Depends(get_ctx)):
     _validate(body.source_type, None, None, None)
     password = body.password
     spec = CameraSpec(id=0, name=body.name, source_type=body.source_type, url=body.url, username=body.username,
-                      password=password, channel=body.channel)
+                      password=password, channel=body.channel, options=dict(body.options or {}))
     res = await run_in_threadpool(ctx.adapter.test_source, spec, 6.0)
     if not res.ok or res.frame is None:
         return {"ok": False, "error": res.error or "no frame"}
@@ -128,6 +133,141 @@ async def test_camera(body: CameraTestIn, ctx: AppContext = Depends(get_ctx)):
         small = cv2.resize(res.frame, (960, int(h * 960 / w)))
     ok, buf = cv2.imencode(".jpg", small, [cv2.IMWRITE_JPEG_QUALITY, 80])
     return {"ok": True, "width": w, "height": h, "snapshot_b64": base64.b64encode(buf).decode() if ok else None}
+
+
+# ------------------------------------------------------------------ video file as a camera
+
+VIDEO_CHUNK = 1024 * 1024
+MAX_VIDEO_BYTES = 8 * 1024 ** 3
+
+
+def _safe_name(name: str) -> str:
+    base = Path(name or "video").name
+    stem, dot, ext = base.rpartition(".")
+    if not dot:
+        stem, ext = base, "mp4"
+    stem = re.sub(r"[^\w.-]+", "_", stem, flags=re.UNICODE).strip("._") or "video"
+    ext = re.sub(r"[^A-Za-z0-9]+", "", ext)[:8].lower() or "mp4"
+    return f"{stem[:80]}.{ext}"
+
+
+def _probe_video(path: Path) -> dict | None:
+    cap = cv2.VideoCapture(str(path))
+    try:
+        if not cap.isOpened():
+            return None
+        ok, frame = cap.read()
+        if not ok or frame is None:
+            return None
+        h, w = frame.shape[:2]
+        fps = float(cap.get(cv2.CAP_PROP_FPS) or 0)
+        frames = float(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+        fps = fps if 0 < fps <= 240 else 0.0
+        return {"width": int(w), "height": int(h), "fps": round(fps, 2),
+                "duration_s": round(frames / fps, 2) if fps and frames > 0 else None}
+    finally:
+        cap.release()
+
+
+class _VideoSink:
+    """Receives the multipart body chunk by chunk and writes the `file` part straight to disk.
+
+    UploadFile would spool to /tmp first, which is RAM on many Linux boxes; videos can be hundreds of MB."""
+
+    def __init__(self, folder: Path):
+        self.folder = folder
+        self.path: Path | None = None
+        self.filename = ""
+        self.size = 0
+        self._f = None
+        self._hname = b""
+        self._hval = b""
+        self._headers: dict[bytes, bytes] = {}
+
+    def callbacks(self) -> dict:
+        def on_header_field(data, start, end):
+            self._hname += data[start:end]
+
+        def on_header_value(data, start, end):
+            self._hval += data[start:end]
+
+        def on_header_end():
+            self._headers[self._hname.strip().lower()] = self._hval.strip()
+            self._hname, self._hval = b"", b""
+
+        def on_headers_finished():
+            disp = self._headers.get(b"content-disposition", b"").decode("utf-8", "replace")
+            name = re.search(r'(?:^|;)\s*name="([^"]*)"', disp)
+            fname = re.search(r"filename\*=UTF-8''([^;]+)", disp) or re.search(r'filename="([^"]*)"', disp)
+            if name and name.group(1) == "file" and fname and self._f is None:
+                from urllib.parse import unquote
+                self.filename = Path(unquote(fname.group(1))).name or "video.mp4"
+                self.folder.mkdir(parents=True, exist_ok=True)
+                self.path = self.folder / f"{uuid.uuid4().hex[:12]}_{_safe_name(self.filename)}"
+                self._f = open(self.path, "wb")
+
+        def on_part_data(data, start, end):
+            if self._f is not None and not self._f.closed:
+                self.size += end - start
+                if self.size > MAX_VIDEO_BYTES:
+                    raise HTTPException(413, "video is larger than 8 GB")
+                self._f.write(data[start:end])
+
+        def on_part_end():
+            if self._f is not None and not self._f.closed:
+                self._f.close()
+            self._headers = {}
+
+        return {"on_header_field": on_header_field, "on_header_value": on_header_value,
+                "on_header_end": on_header_end, "on_headers_finished": on_headers_finished,
+                "on_part_data": on_part_data, "on_part_end": on_part_end}
+
+    def close(self) -> None:
+        if self._f is not None and not self._f.closed:
+            self._f.close()
+
+    def discard(self) -> None:
+        self.close()
+        if self.path is not None:
+            self.path.unlink(missing_ok=True)
+
+
+@router.post("/cameras/upload-video", dependencies=[Depends(operator)])
+async def upload_video(request: Request, ctx: AppContext = Depends(get_ctx)):
+    """multipart `file` → data/videos/<uuid>_<name>; returns the server path to use as a file camera's url."""
+    from python_multipart.multipart import MultipartParser, parse_options_header
+
+    ctype, params = parse_options_header(request.headers.get("content-type", ""))
+    boundary = params.get(b"boundary")
+    if ctype != b"multipart/form-data" or not boundary:
+        raise HTTPException(400, "send the video as multipart/form-data with a `file` field")
+    sink = _VideoSink(ctx.data_dir / "videos")
+    parser = MultipartParser(boundary, sink.callbacks())
+    try:
+        buf = bytearray()
+        async for chunk in request.stream():
+            buf += chunk
+            if len(buf) >= VIDEO_CHUNK:
+                await run_in_threadpool(parser.write, bytes(buf))
+                buf.clear()
+        if buf:
+            await run_in_threadpool(parser.write, bytes(buf))
+        parser.finalize()
+    except HTTPException:
+        sink.discard()
+        raise
+    except Exception as e:  # noqa: BLE001  malformed body or client went away
+        sink.discard()
+        raise HTTPException(400, f"upload failed: {e.__class__.__name__}") from e
+    sink.close()
+    if sink.path is None or not sink.size:
+        sink.discard()
+        raise HTTPException(400, "no video in the `file` field")
+    info = await run_in_threadpool(_probe_video, sink.path)
+    if info is None:
+        sink.discard()
+        raise HTTPException(400, "not a video OpenCV can read")
+    return {"path": str(sink.path.resolve()), "filename": sink.filename, "size": sink.size, **info}
 
 
 @router.post("/cameras", dependencies=[Depends(operator)], status_code=201)
@@ -157,7 +297,7 @@ def update_camera(cid: int, body: CameraPatch, ctx: AppContext = Depends(get_ctx
         for k, v in patch.items():
             if k == "name" and not v:
                 raise HTTPException(422, "name cannot be empty")
-            setattr(cam, k, list(v) if isinstance(v, list) else v)
+            setattr(cam, k, list(v) if isinstance(v, list) else dict(v) if isinstance(v, dict) else v)
         s.add(cam)
         s.commit()
         s.refresh(cam)

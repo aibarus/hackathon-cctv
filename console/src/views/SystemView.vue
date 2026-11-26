@@ -103,7 +103,7 @@ function logTone(line: string): string {
 .facts dd {
   margin: 0;
   font-size: var(--fs-xl);
-  font-weight: 700;
+  font-weight: 600;
 }
 .meter {
   display: inline-block;
@@ -129,9 +129,9 @@ function logTone(line: string): string {
   padding: 12px;
   max-height: 420px;
   overflow: auto;
-  border: 1px solid var(--line);
   border-radius: var(--r-m);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
   font-size: var(--fs-s);
   line-height: 1.6;
 }

@@ -35,33 +35,36 @@ function fresh(c: Camera): string {
   display: flex;
   gap: 6px;
   margin: 0;
-  padding: 0 0 2px;
+  padding: 0;
   list-style: none;
   overflow-x: auto;
-  scrollbar-width: thin;
+  scrollbar-width: none;
 }
 .cell {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 8px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-s);
+  gap: 7px;
+  padding: 5px 12px 5px 10px;
+  border-radius: var(--r-pill);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
   font-size: var(--fs-s);
   text-decoration: none;
   white-space: nowrap;
+  transition: background-color 150ms var(--ease);
 }
 .cell:hover {
-  border-color: var(--line-strong);
+  background: var(--surface-2);
+  text-decoration: none;
 }
 .sq {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--r-pill);
   background: currentColor;
 }
 .name {
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink);
   max-width: 190px;
   overflow: hidden;
@@ -71,20 +74,21 @@ function fresh(c: Camera): string {
   color: var(--muted);
 }
 .h-ok {
-  color: var(--ok);
+  color: var(--ok-dot);
 }
 .h-warn {
-  color: var(--warn);
+  color: var(--warn-dot);
 }
 .h-due {
-  color: var(--due);
+  color: var(--due-dot);
 }
 .h-off {
   color: var(--offline);
 }
-.h-warn .m,
+.h-warn .m {
+  color: var(--warn);
+}
 .h-due .m {
-  color: inherit;
-  font-weight: 600;
+  color: var(--due);
 }
 </style>

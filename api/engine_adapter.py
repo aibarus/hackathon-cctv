@@ -43,6 +43,7 @@ class CameraSpec:
     fps_cap: int = 8
     infer_size: int = 640
     modules: list[str] = field(default_factory=list)
+    options: dict = field(default_factory=dict)   # source options (file: loop, realtime, start_s)
 
     def resolved_url(self) -> str:
         """URL with credentials inserted for rtsp/http when they are not in it already."""

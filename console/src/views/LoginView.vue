@@ -74,9 +74,9 @@ async function submit(): Promise<void> {
   flex-direction: column;
   gap: 14px;
   padding: 22px;
-  border: 1px solid var(--line);
   border-radius: var(--r-m);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 .head {
   display: flex;

@@ -345,9 +345,9 @@ video {
   display: flex;
   flex-direction: column;
   padding: 12px;
-  border: 1px solid var(--line);
   border-radius: var(--r-m);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 .elist {
   list-style: none;
@@ -381,7 +381,7 @@ video {
   opacity: 1;
 }
 .vt {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--muted);
 }
 .emain {

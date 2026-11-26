@@ -863,6 +863,21 @@ export const mockApi: Api = {
     paintScene(c.getContext('2d')!, 90, 'street', [], [{ bbox: [300, 520, 520, 650], cls: 'car', colour: 'white' }], now())
     return { ok: true, width: 1920, height: 1080, snapshot_b64: c.toDataURL('image/jpeg', 0.8).split(',')[1] }
   }, false),
+  uploadVideo: (file, onProgress, signal) => new Promise((resolve, reject) => {
+    if (!file.type.startsWith('video/') && !/\.(mp4|mov|mkv|avi|webm)$/i.test(file.name)) {
+      return reject(new ApiError(400, 'not a video OpenCV can read'))
+    }
+    let p = 0
+    const t = window.setInterval(() => {
+      p = Math.min(1, p + 0.08)
+      onProgress?.(p)
+      if (p >= 1) {
+        window.clearInterval(t)
+        resolve({ path: `/data/videos/3f2a9c1b7d4e_${file.name.replace(/[^\w.-]+/g, '_')}`, filename: file.name, size: file.size, width: 1280, height: 720, duration_s: 312.4, fps: 25 })
+      }
+    }, 120)
+    signal?.addEventListener('abort', () => { window.clearInterval(t); reject(new ApiError(0, 'aborted')) })
+  }),
   presets: () => delay(() => presets, false),
   discover: () => new Promise((resolve) => setTimeout(() => resolve([
     { ip: '192.168.1.64', xaddr: 'http://192.168.1.64/onvif/device_service', manufacturer: 'Hikvision', model: 'DS-2CD2043G2-I' },

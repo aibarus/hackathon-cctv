@@ -80,6 +80,27 @@ export const httpApi: Api = {
   updateCamera: (id, b) => put(`/api/cameras/${id}`, b),
   deleteCamera: (id) => del(`/api/cameras/${id}`),
   testCamera: (b) => post('/api/cameras/test', b),
+  // XHR rather than fetch: fetch cannot report upload progress, and videos can be hundreds of MB.
+  uploadVideo: (file, onProgress, signal) => new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest()
+    xhr.open('POST', '/api/cameras/upload-video')
+    const token = getToken()
+    if (token) xhr.setRequestHeader('Authorization', `Bearer ${token}`)
+    xhr.responseType = 'json'
+    xhr.upload.onprogress = (e) => { if (e.lengthComputable) onProgress?.(e.loaded / e.total) }
+    xhr.onload = () => {
+      if (xhr.status === 401) unauthorized()
+      if (xhr.status >= 200 && xhr.status < 300) return resolve(xhr.response)
+      const d = xhr.response?.detail
+      reject(new ApiError(xhr.status, typeof d === 'string' ? d : xhr.statusText || 'upload failed'))
+    }
+    xhr.onerror = () => reject(new ApiError(0, 'network'))
+    xhr.onabort = () => reject(new ApiError(0, 'aborted'))
+    signal?.addEventListener('abort', () => xhr.abort())
+    const f = new FormData()
+    f.append('file', file)
+    xhr.send(f)
+  }),
   presets: () => get('/api/cameras/presets'),
   discover: () => post('/api/cameras/discover'),
   groups: () => get('/api/camera-groups'),

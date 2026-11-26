@@ -139,7 +139,7 @@ const todayKzt = computed(() => (today.data.value ?? []).reduce((a, p) => a + p.
   background: var(--due);
 }
 .owed {
-  font-weight: 700;
+  font-weight: 600;
   min-width: 80px;
   text-align: right;
 }
@@ -173,9 +173,9 @@ const todayKzt = computed(() => (today.data.value ?? []).reduce((a, p) => a + p.
   position: sticky;
   top: 60px;
   padding: 12px 14px;
-  border: 1px solid var(--line);
   border-radius: var(--r-m);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
   max-height: calc(100vh - 72px);
   overflow-y: auto;
 }

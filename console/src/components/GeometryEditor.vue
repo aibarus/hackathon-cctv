@@ -564,7 +564,7 @@ const hint = computed(() => {
   color: var(--ink);
   font: inherit;
   font-size: var(--fs-s);
-  font-weight: 650;
+  font-weight: 600;
   cursor: pointer;
 }
 .tool[aria-pressed='true'] {
@@ -665,7 +665,7 @@ const hint = computed(() => {
 }
 .zl {
   fill: var(--on-frame);
-  font-weight: 700;
+  font-weight: 600;
   paint-order: stroke;
   stroke: rgb(13 12 11 / 0.7);
   stroke-width: 3px;

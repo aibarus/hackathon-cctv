@@ -69,8 +69,8 @@ function tone(x: { state: string; elapsed_s: number; limit_s: number }): string 
             <img :src="api.photoUrl(v.snapshot_ids[1] ?? v.snapshot_ids[0], 'car')" alt="" class="thumb" loading="lazy" />
             <span class="qmain">
               <span class="qline">
-                <PlateText :plate="v.plate" size="s" />
-                <span v-if="v.repeat" class="chip due plain small">{{ t('yl.repeat') }}</span>
+                <PlateText :plate="v.plate" size="s" review />
+                <span v-if="v.repeat" class="chip due">{{ t('yl.repeat') }}</span>
               </span>
               <span class="qline small muted">
                 <ZoneSwatch :kind="v.zone_kind" :width="22" />
@@ -90,15 +90,18 @@ function tone(x: { state: string; elapsed_s: number; limit_s: number }): string 
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  margin: 4px 0 8px;
+  margin: 0 0 8px;
+}
+.sec-head h3 {
+  font-size: 15px;
 }
 .sec-head + .quiet,
 .timers {
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 }
 .quiet {
   color: var(--muted);
-  font-size: var(--fs-s);
+  font-size: 13px;
 }
 .timers,
 .queue {
@@ -110,19 +113,22 @@ function tone(x: { state: string; elapsed_s: number; limit_s: number }): string 
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 4px 8px;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--line);
+  gap: 6px 10px;
+  padding: 10px 0;
+}
+.timers li + li {
+  border-top: 1px solid var(--line);
 }
 .where {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   min-width: 0;
-  font-size: var(--fs-s);
+  font-size: 13px;
 }
 .code {
-  font-weight: 700;
+  font-weight: 600;
+  color: var(--ink);
 }
 .cam {
   color: var(--muted);
@@ -131,56 +137,70 @@ function tone(x: { state: string; elapsed_s: number; limit_s: number }): string 
   white-space: nowrap;
 }
 .clock {
-  font-weight: 700;
-  font-size: var(--fs-m);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
 }
 .lim {
   color: var(--faint);
-  font-weight: 500;
+  font-weight: 400;
   font-size: var(--fs-s);
 }
 .bar {
   grid-column: 1 / 3;
-  height: 3px;
-  background: var(--sunken);
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: var(--fill);
+  overflow: hidden;
 }
 .bar span {
   display: block;
   height: 100%;
+  border-radius: var(--r-pill);
   background: currentColor;
 }
 .state {
   text-align: right;
-  font-weight: 600;
+  font-size: var(--fs-s);
+  font-weight: 500;
 }
 .tone-ok {
-  color: var(--ok);
+  color: var(--ok-dot);
+}
+.tone-ok .state {
+  color: var(--muted);
 }
 .tone-warn {
+  color: var(--warn-dot);
+}
+.tone-warn .state {
   color: var(--warn);
 }
 .tone-due {
+  color: var(--due-dot);
+}
+.tone-due .state {
   color: var(--due);
 }
 .tone-off {
   color: var(--offline);
 }
-.tone-ok .clock,
-.tone-warn .clock {
-  color: var(--ink);
-}
 .qrow {
   display: flex;
-  gap: 10px;
-  padding: 6px 0;
-  border-bottom: 1px solid var(--line);
+  gap: 12px;
+  margin: 0 -8px;
+  padding: 8px;
+  border-radius: var(--r-s);
+  color: var(--ink);
   text-decoration: none;
+  transition: background-color 150ms var(--ease);
 }
 .qrow:hover {
-  background: var(--sunken);
+  background: var(--fill-2);
+  text-decoration: none;
 }
 .thumb {
-  width: 64px;
+  width: 72px;
   height: 48px;
   object-fit: cover;
   border-radius: var(--r-s);
@@ -190,7 +210,8 @@ function tone(x: { state: string; elapsed_s: number; limit_s: number }): string 
 .qmain {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  justify-content: center;
+  gap: 5px;
   min-width: 0;
 }
 .qline {

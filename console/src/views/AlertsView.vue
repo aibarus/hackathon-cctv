@@ -260,9 +260,9 @@ function toggleIn(list: number[], id: number): number[] {
   list-style: none;
   margin: 0;
   padding: 0;
-  border: 1px solid var(--line);
   border-radius: var(--r-m);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 .rows li {
   display: flex;

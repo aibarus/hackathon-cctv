@@ -8,7 +8,7 @@ defineProps<{ kind: ZoneKind | string; width?: number }>()
 
 <template>
   <svg class="swatch" :width="width ?? 34" height="14" viewBox="0 0 34 14" aria-hidden="true">
-    <rect x="0" y="0" width="34" height="14" rx="3" class="road" />
+    <rect x="0" y="0" width="34" height="14" rx="4" class="road" />
     <template v-if="kind === 'yellow_1_4'">
       <line x1="3" y1="10" x2="31" y2="10" class="y" stroke-width="3" />
     </template>
@@ -42,7 +42,7 @@ defineProps<{ kind: ZoneKind | string; width?: number }>()
   fill: var(--frame-bg);
 }
 .y {
-  stroke: var(--accent);
+  stroke: var(--marking);
 }
 .w {
   stroke: var(--on-frame);

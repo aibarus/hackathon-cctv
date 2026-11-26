@@ -31,7 +31,7 @@ function barPath(i: number, v: number): string {
   const x = pad.l + i * slot.value + (slot.value - barW.value) / 2
   const top = y(v)
   const base = pad.t + innerH.value
-  const r = Math.min(4, barW.value / 2, base - top)
+  const r = Math.min(3, barW.value / 2, base - top)
   if (base - top < 0.5) return ''
   return `M${x},${base}V${top + r}Q${x},${top} ${x + r},${top}H${x + barW.value - r}Q${x + barW.value},${top} ${x + barW.value},${top + r}V${base}Z`
 }
@@ -113,14 +113,14 @@ text {
   font-variant-numeric: tabular-nums;
 }
 .bar {
-  fill: var(--ink-2);
-  opacity: 0.78;
+  fill: var(--accent);
+  opacity: 0.85;
+  transition: opacity 120ms var(--ease);
 }
 .bar.last {
-  opacity: 0.45;
+  opacity: 0.4;
 }
 .bar.on {
-  fill: var(--accent-line);
   opacity: 1;
 }
 .hit {
@@ -131,8 +131,7 @@ text {
   transform: translate(-50%, calc(-100% - 8px));
   display: flex;
   flex-direction: column;
-  padding: 4px 8px;
-  border: 1px solid var(--line-strong);
+  padding: 6px 10px;
   border-radius: var(--r-s);
   background: var(--surface);
   box-shadow: var(--shadow-pop);

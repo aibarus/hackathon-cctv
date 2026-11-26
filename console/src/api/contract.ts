@@ -4,7 +4,7 @@ import type {
   DiscoveredDevice, FrameSource, HistoryQuery, ImportPreview, ImportResult, Lang, LiveState, ModuleName,
   Occupancy, Page, PlateEntry, Preset, RevenuePoint, Role, SessionDTO, SessionQuery, Settings, Snapshot,
   SystemHealth, Tariff, TestEvent, TestJob, TimelineBucket, User, Violation, ViolationQuery, WsMessages,
-  WsType, YlStats, Zone,
+  VideoUpload, WsType, YlStats, Zone,
 } from './types'
 
 export type SocketStatus = 'connecting' | 'open' | 'closed'
@@ -44,6 +44,8 @@ export interface Api {
   updateCamera(id: number, body: Partial<CameraInput>): Promise<Camera>
   deleteCamera(id: number): Promise<void>
   testCamera(body: CameraInput): Promise<CameraTestResult>
+  /** Streams a video file to the server for a `file` camera; onProgress gets 0..1. */
+  uploadVideo(file: File, onProgress?: (fraction: number) => void, signal?: AbortSignal): Promise<VideoUpload>
   presets(): Promise<Preset[]>
   discover(): Promise<DiscoveredDevice[]>
   groups(): Promise<CameraGroup[]>

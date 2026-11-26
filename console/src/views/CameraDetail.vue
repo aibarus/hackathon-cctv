@@ -212,9 +212,9 @@ figcaption {
   position: sticky;
   top: 60px;
   padding: 12px 14px;
-  border: 1px solid var(--line);
   border-radius: var(--r-m);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
   max-height: calc(100vh - 72px);
   overflow-y: auto;
 }

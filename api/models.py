@@ -50,6 +50,7 @@ class Camera(SQLModel, table=True):
     enabled: bool = True
     fps_cap: int = 8
     infer_size: int = 640
+    options: dict[str, Any] = Field(default_factory=dict, sa_column=Column(JSON))  # source options, e.g. {"loop": true}
     created_ts: float = Field(default_factory=_now)
 
 

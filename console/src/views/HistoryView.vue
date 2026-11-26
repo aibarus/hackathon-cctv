@@ -221,9 +221,9 @@ const reasons = ['zone_enter', 'zone_exit', 'violation_start', 'violation', 'spa
 .timeline {
   margin-bottom: 16px;
   padding: 10px 12px 26px;
-  border: 1px solid var(--line);
   border-radius: var(--r-m);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 .tl-head {
   display: flex;
@@ -268,7 +268,7 @@ const reasons = ['zone_enter', 'zone_exit', 'violation_start', 'violation', 'spa
   background: var(--accent);
   color: var(--accent-ink);
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: 600;
 }
 .tl-axis {
   position: relative;

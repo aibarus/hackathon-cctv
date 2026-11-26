@@ -25,7 +25,8 @@ const { t } = useI18n()
 
 <style scoped>
 .lang button {
-  min-width: 42px;
-  letter-spacing: 0.03em;
+  min-width: 44px;
+  padding: 0 8px;
+  font-size: var(--fs-s);
 }
 </style>

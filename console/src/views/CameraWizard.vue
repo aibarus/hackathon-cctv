@@ -389,9 +389,9 @@ const urlPlaceholder: Record<SourceType, string> = {
   flex-direction: column;
   gap: 14px;
   padding: 18px;
-  border: 1px solid var(--line);
   border-radius: var(--r-m);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 .seg.wrap {
   flex-wrap: wrap;

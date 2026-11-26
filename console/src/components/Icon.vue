@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// One stroke icon set for the whole console: 20×20 grid, 1.6 stroke, round caps.
+// One stroke icon set for the whole console: 20×20 grid, 1.5 stroke, round caps.
 const props = withDefaults(defineProps<{ name: string; size?: number }>(), { size: 18 })
 
 const paths: Record<string, string> = {
@@ -10,6 +10,10 @@ const paths: Record<string, string> = {
   history: 'M10 5v5l3 2M3.5 10a6.5 6.5 0 1 0 2-4.7M3 3v3.5h3.5',
   plates: 'M2.5 6h15v8h-15zM5.5 10h2M9 10h2M12.5 10h2',
   testing: 'M6 4l10 6-10 6z',
+  alert: 'M10 6.5v4.5M10 13.8v.2M10 2.8l7.6 13.2H2.4z',
+  film: 'M3 4h14v12H3zM6.5 4v12M13.5 4v12M3 7.5h3.5M3 12.5h3.5M13.5 7.5H17M13.5 12.5H17',
+  loop: 'M4 9V8a3 3 0 0 1 3-3h9M13.5 2.5L16 5l-2.5 2.5M16 11v1a3 3 0 0 1-3 3H4M6.5 17.5L4 15l2.5-2.5',
+  folder: 'M2.5 5.5a1 1 0 0 1 1-1h4l2 2h7a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1z',
   alerts: 'M10 3a4.5 4.5 0 0 0-4.5 4.5c0 4-1.5 5.5-1.5 5.5h12s-1.5-1.5-1.5-5.5A4.5 4.5 0 0 0 10 3zM8.5 16a1.6 1.6 0 0 0 3 0',
   users: 'M7.5 9.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2.5 17a5 5 0 0 1 10 0M13 4a3 3 0 0 1 0 5.5M15 12.5a5 5 0 0 1 2.5 4.5',
   settings: 'M10 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM10 2v2.5M10 15.5V18M2 10h2.5M15.5 10H18M4.3 4.3l1.8 1.8M13.9 13.9l1.8 1.8M4.3 15.7l1.8-1.8M13.9 6.1l1.8-1.8',
@@ -59,7 +63,7 @@ const paths: Record<string, string> = {
     viewBox="0 0 20 20"
     fill="none"
     stroke="currentColor"
-    stroke-width="1.6"
+    stroke-width="1.5"
     stroke-linecap="round"
     stroke-linejoin="round"
     aria-hidden="true"

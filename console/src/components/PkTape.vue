@@ -36,7 +36,7 @@ const billable = computed(() => open.value.filter((s) => s.state === 'billable')
           <span class="t num">{{ formatTime(s.entry_ts) }}</span>
           <PlateText :plate="s.plate" size="s" />
           <span class="sp">{{ s.space_label }}</span>
-          <span class="dots" />
+          <span />
           <span v-if="s.state === 'grace'" class="amt num grace" :title="t('pk.grace_left')">
             {{ t('pk.grace_short') }} {{ formatClock(graceMin * 60 - s.duration_s) }}
           </span>
@@ -56,7 +56,7 @@ const billable = computed(() => open.value.filter((s) => s.state === 'billable')
             <span class="t num">{{ s.exit_ts ? formatTime(s.exit_ts) : '' }}</span>
             <PlateText :plate="s.plate" size="s" />
             <span class="sp">{{ s.space_label }}</span>
-            <span class="dots" />
+            <span />
             <span class="amt num">{{ formatKzt(s.amount_kzt) }}</span>
             <span class="sub small num">{{ t('pk.paid_for', { d: formatClock(s.duration_s) }) }}</span>
           </button>
@@ -72,8 +72,10 @@ const billable = computed(() => open.value.filter((s) => s.state === 'billable')
   justify-content: space-between;
   align-items: flex-start;
   gap: 8px;
-  padding-bottom: 8px;
-  border-bottom: 1px dashed var(--line-strong);
+  padding-bottom: 12px;
+}
+.tape-head h3 {
+  font-size: 15px;
 }
 .total {
   display: flex;
@@ -81,35 +83,40 @@ const billable = computed(() => open.value.filter((s) => s.state === 'billable')
   align-items: flex-end;
 }
 .total b {
-  font-size: var(--fs-l);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 .quiet {
   padding: 12px 0;
   color: var(--muted);
-  font-size: var(--fs-s);
+  font-size: 13px;
 }
 .lines {
   list-style: none;
   margin: 0;
   padding: 0;
 }
+.lines li + li .line {
+  border-top: 1px solid var(--line);
+}
 .line {
   display: grid;
-  grid-template-columns: 40px auto auto 1fr auto;
+  grid-template-columns: 44px auto auto 1fr auto;
   align-items: center;
-  gap: 2px 8px;
+  gap: 3px 10px;
   width: 100%;
-  padding: 7px 0;
+  padding: 9px 0;
   border: 0;
-  border-bottom: 1px dashed var(--line);
   background: none;
   color: var(--ink);
   font: inherit;
   text-align: left;
   cursor: pointer;
+  transition: background-color 150ms var(--ease);
 }
 .line:hover {
-  background: var(--sunken);
+  background: var(--fill-2);
 }
 .t {
   color: var(--muted);
@@ -117,33 +124,28 @@ const billable = computed(() => open.value.filter((s) => s.state === 'billable')
 }
 .sp {
   font-size: var(--fs-s);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink-2);
 }
-.dots {
-  align-self: end;
-  margin-bottom: 5px;
-  border-bottom: 1px dotted var(--line-strong);
-}
 .amt {
-  font-weight: 700;
+  font-weight: 600;
   text-align: right;
 }
 .grace {
   color: var(--ok);
-  font-weight: 600;
+  font-weight: 500;
   font-size: var(--fs-s);
 }
 .sub {
   grid-column: 2 / -1;
-  color: var(--faint);
+  color: var(--muted);
 }
 .cut {
-  margin: 14px 0 2px;
-  padding-top: 8px;
-  border-top: 1px dashed var(--line-strong);
+  margin: 18px 0 4px;
+  font-weight: 500;
 }
 .closed .amt {
   color: var(--ink-2);
+  font-weight: 500;
 }
 </style>

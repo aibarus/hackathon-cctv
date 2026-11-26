@@ -101,9 +101,9 @@ const kztAxis = (v: number) => (v >= 1000 ? `${groupDigits(v / 1000)} ${t('reven
 }
 .block {
   padding: 14px;
-  border: 1px solid var(--line);
   border-radius: var(--r-m);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
   max-width: 980px;
 }
 .block + .block {

@@ -126,7 +126,7 @@ async function remove(id: number): Promise<void> {
 
 <style scoped>
 .cname {
-  font-weight: 650;
+  font-weight: 600;
   text-decoration: none;
 }
 .mod {

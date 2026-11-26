@@ -13,11 +13,13 @@ Camera object:
 ```json
 {"id":1,"name":"Абай көш. / Сатпаев","location":"","group":"Street A","source_type":"rtsp|mjpeg|snapshot|usb|file",
  "url":"rtsp://...","username":"","password":"***","preset":"hikvision|dahua|uniview|ezviz|null","channel":1,
- "modules":["yellow_line","parking"],"enabled":true,"fps_cap":8,"infer_size":640,
+ "modules":["yellow_line","parking"],"enabled":true,"fps_cap":8,"infer_size":640,"options":{"loop":true},
  "health":{"state":"online|connecting|offline|disabled","fps":7.8,"latency_ms":120,"last_frame_ts":0,"error":null}}
 ```
 - `GET /api/cameras`, `POST /api/cameras`, `PUT /api/cameras/{id}`, `DELETE /api/cameras/{id}`
+- `options` holds source options passed to the engine as-is. For `source_type: "file"`: `loop` (default true: restart at the end), `realtime` (default true: pace at the file's fps), `start_s`. Optional on create and update; `{}` when unset.
 - `POST /api/cameras/test` with a camera body (no id) → `{ok, width, height, snapshot_b64?, error?}`
+- `POST /api/cameras/upload-video` (operator+) multipart `file` → streamed in 1 MB chunks to `data/videos/<uuid>_<safe-name>` and opened with OpenCV → `{path, filename, size, width, height, duration_s, fps}`. Use `path` as the `url` of a `file` camera. Not a readable video → the file is deleted and the response is 400. Deleting the camera keeps the file.
 - `GET /api/cameras/presets` → `[{key, label, url_template, fields:["ip","port","username","password","channel"]}]`
 - `POST /api/cameras/discover` → `[{ip, xaddr, manufacturer?, model?}]` (ONVIF WS-Discovery, about 3 s)
 - `GET /api/cameras/{id}/snapshot` → image/jpeg (the latest raw frame)

@@ -172,7 +172,7 @@ function onImg(e: Event): void {
       :class="tg.timer ? `tone-${timerTone(tg.timer)}` : tg.session ? `tone-${tg.session.state === 'billable' && tg.session.amount_kzt > 0 ? 'due' : 'ok'}` : ''"
       :style="{ left: `${tg.x}%`, top: `${tg.y}%` }"
     >
-      <PlateText v-if="!(compact && tg.kind === 'session')" :plate="tg.track.plate" size="s" />
+      <PlateText v-if="!(compact && tg.kind === 'session')" :plate="tg.track.plate" size="s" short />
       <span v-if="tg.timer" class="val num">
         <template v-if="tg.timer.state === 'paused'">{{ t('live.paused') }} </template>
         {{ formatClock(tg.timer.elapsed_s) }}<span v-if="!compact" class="lim">/{{ formatClock(tg.timer.limit_s) }}</span>
@@ -233,47 +233,47 @@ img.layer {
   stroke-width: 2;
 }
 .z-yellow_1_4 .fill {
-  fill: rgb(242 194 0 / 0.2);
-  stroke: var(--accent);
+  fill: var(--marking-fill);
+  stroke: var(--marking);
 }
 .z-yellow_1_10 .fill {
-  fill: rgb(242 194 0 / 0.16);
-  stroke: var(--accent);
+  fill: var(--marking-fill);
+  stroke: var(--marking);
   stroke-dasharray: 10 6;
 }
 .z-yellow_1_17 .fill {
-  fill: rgb(242 194 0 / 0.14);
-  stroke: var(--accent);
+  fill: var(--marking-fill);
+  stroke: var(--marking);
   stroke-width: 1;
   stroke-dasharray: 3 4;
 }
 .zig {
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--marking);
   stroke-width: 2;
   stroke-linejoin: miter;
 }
 .z-space .fill {
-  fill: rgb(245 243 238 / 0.08);
-  stroke: rgb(245 243 238 / 0.75);
+  fill: rgb(255 255 255 / 0.06);
+  stroke: rgb(255 255 255 / 0.7);
   stroke-width: 1.5;
 }
 .z-space.is-taken .fill {
-  fill: rgb(46 122 71 / 0.28);
+  fill: rgb(48 209 88 / 0.18);
   stroke: var(--frame-ok);
 }
 .z-space.is-due .fill {
-  fill: rgb(181 53 42 / 0.3);
+  fill: rgb(255 69 58 / 0.2);
   stroke: var(--frame-due);
 }
 .z-yellow_1_4.is-due .fill,
 .z-yellow_1_10.is-due .fill,
 .z-yellow_1_17.is-due .fill {
-  fill: rgb(181 53 42 / 0.3);
+  fill: rgb(255 69 58 / 0.22);
 }
 .z-boundary .fill {
   fill: none;
-  stroke: rgb(245 243 238 / 0.4);
+  stroke: rgb(255 255 255 / 0.4);
   stroke-width: 1;
   stroke-dasharray: 14 8;
 }
@@ -296,10 +296,10 @@ img.layer {
   stroke-width: 1.2;
 }
 .box-moving {
-  stroke: rgb(245 243 238 / 0.45);
+  stroke: rgb(255 255 255 / 0.4);
 }
 .box-still {
-  stroke: rgb(245 243 238 / 0.8);
+  stroke: rgb(255 255 255 / 0.75);
 }
 .box-ok {
   stroke: var(--frame-ok);
@@ -318,37 +318,40 @@ img.layer {
 
 .zlabel {
   position: absolute;
-  transform: translate(0, -115%);
-  padding: 0 5px;
-  border-radius: var(--r-s);
-  background: rgb(13 12 11 / 0.72);
+  transform: translate(0, -120%);
+  padding: 1px 8px;
+  border-radius: var(--r-pill);
+  background: rgb(0 0 0 / 0.55);
   color: var(--on-frame);
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
   pointer-events: none;
 }
 .tag {
   position: absolute;
-  transform: translate(-50%, calc(-100% - 4px));
+  transform: translate(-50%, calc(-100% - 6px));
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
-  padding: 2px 4px 3px;
+  gap: 5px;
+  padding: 3px 6px 4px;
   border-radius: var(--r-s);
-  background: rgb(13 12 11 / 0.82);
+  background: rgb(0 0 0 / 0.6);
   color: var(--on-frame);
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 600;
   white-space: nowrap;
   pointer-events: none;
-  border-bottom: 2px solid transparent;
+}
+.tag :deep(.na) {
+  background: rgb(255 255 255 / 0.16);
+  color: rgb(255 255 255 / 0.85);
 }
 .compact .tag {
   font-size: 11px;
-  gap: 3px;
-  padding: 1px 3px 2px;
+  gap: 4px;
+  padding: 2px 5px 3px;
 }
 .tag .lim {
   opacity: 0.6;
@@ -357,7 +360,9 @@ img.layer {
 .tag .bar {
   flex-basis: 100%;
   height: 2px;
-  background: rgb(245 243 238 / 0.2);
+  border-radius: var(--r-pill);
+  background: rgb(255 255 255 / 0.2);
+  overflow: hidden;
 }
 .tag .bar span {
   display: block;
@@ -372,7 +377,6 @@ img.layer {
 }
 .tone-due {
   color: var(--frame-due-ink);
-  border-bottom-color: var(--frame-due);
 }
 .tone-off {
   color: var(--on-frame);
@@ -389,8 +393,13 @@ img.layer {
   text-align: center;
   padding: 12px;
 }
+.cover {
+  font-size: 13px;
+  color: rgb(255 255 255 / 0.75);
+}
 .cover .chip {
-  background: rgb(13 12 11 / 0.7);
+  background: rgb(0 0 0 / 0.55);
+  color: var(--on-frame);
 }
 @container (max-width: 260px) {
   .tag .lim {

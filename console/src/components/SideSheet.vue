@@ -36,25 +36,28 @@ function onClick(e: MouseEvent): void {
 <style scoped>
 .sheet {
   margin: 0 0 0 auto;
-  height: 100vh;
-  max-height: 100vh;
-  width: min(460px, 100vw);
+  height: calc(100vh - 16px);
+  max-height: calc(100vh - 16px);
+  width: min(460px, calc(100vw - 16px));
+  margin-top: 8px;
+  margin-right: 8px;
   padding: 0;
   border: 0;
-  border-left: 1px solid var(--line-strong);
+  border-radius: var(--r-l);
   background: var(--surface);
   color: var(--ink);
   box-shadow: var(--shadow-pop);
+  overflow: hidden;
 }
 .sheet::backdrop {
-  background: rgb(13 12 11 / 0.35);
+  background: rgb(0 0 0 / 0.2);
 }
 .sheet[open] {
-  animation: slide 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  animation: sheet-in 220ms var(--ease);
 }
-@keyframes slide {
+@keyframes sheet-in {
   from {
-    transform: translateX(24px);
+    transform: translateX(32px);
     opacity: 0;
   }
 }
@@ -68,19 +71,34 @@ function onClick(e: MouseEvent): void {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--line);
+  padding: 18px 16px 10px 22px;
+}
+.sheet-head h2 {
+  font-size: 20px;
 }
 .body {
   flex: 1;
   overflow-y: auto;
-  padding: 16px;
+  padding: 8px 22px 22px;
 }
 .foot {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 12px 16px;
+  padding: 14px 22px 18px;
   border-top: 1px solid var(--line);
+}
+@media (max-width: 600px) {
+  .sheet {
+    margin: auto 0 0;
+    width: 100vw;
+    max-width: 100vw;
+    height: 92vh;
+    max-height: 92vh;
+    border-radius: var(--r-l) var(--r-l) 0 0;
+  }
+  .sheet[open] {
+    animation-name: sheet-up;
+  }
 }
 </style>

@@ -152,15 +152,15 @@ fieldset {
   gap: 10px;
 }
 legend {
-  font-weight: 650;
+  font-weight: 600;
   font-size: var(--fs-l);
   padding: 0 0 8px;
 }
 .examples {
   padding: 14px;
-  border: 1px solid var(--line);
   border-radius: var(--r-m);
   background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 .examples h2 {
   margin-bottom: 4px;

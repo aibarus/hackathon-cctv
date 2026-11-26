@@ -38,10 +38,30 @@ export interface Camera {
   enabled: boolean
   fps_cap: number
   infer_size: number
+  /** Source options passed to the engine as-is; for a file source: { loop?: boolean, realtime?: boolean, start_s?: number }. */
+  options?: CameraOptions
   health: Health
 }
 
+export interface CameraOptions {
+  loop?: boolean
+  realtime?: boolean
+  start_s?: number
+  [key: string]: unknown
+}
+
 export type CameraInput = Omit<Camera, 'id' | 'health'>
+
+/** POST /api/cameras/upload-video */
+export interface VideoUpload {
+  path: string
+  filename: string
+  size: number
+  width: number
+  height: number
+  duration_s: number | null
+  fps: number
+}
 
 export interface CameraTestResult {
   ok: boolean

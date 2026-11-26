@@ -15,14 +15,15 @@ from .models import Camera, EventRow, SnapshotRow, ZoneRow
 def camera_spec(c: Camera) -> CameraSpec:
     return CameraSpec(id=c.id, name=c.name, source_type=c.source_type, url=c.url, username=c.username,
                       password=c.password, channel=c.channel, enabled=c.enabled, fps_cap=c.fps_cap,
-                      infer_size=c.infer_size, modules=list(c.modules or []))
+                      infer_size=c.infer_size, modules=list(c.modules or []),
+                      options=dict(c.options or {}))
 
 
 def camera_dto(c: Camera, health: dict) -> dict:
     return {"id": c.id, "name": c.name, "location": c.location, "group": c.group, "source_type": c.source_type,
             "url": c.url, "username": c.username, "password": "***" if c.password else "", "preset": c.preset,
             "channel": c.channel, "modules": list(c.modules or []), "enabled": c.enabled, "fps_cap": c.fps_cap,
-            "infer_size": c.infer_size, "health": health}
+            "infer_size": c.infer_size, "options": dict(c.options or {}), "health": health}
 
 
 def zone_from_row(r: ZoneRow) -> Zone:

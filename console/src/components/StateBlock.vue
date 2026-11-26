@@ -11,7 +11,8 @@ withDefaults(defineProps<{
   rows?: number
   emptyTitle?: string
   emptyText?: string
-}>(), { shape: 'rows', rows: 6 })
+  emptyIcon?: string
+}>(), { shape: 'rows', rows: 6, emptyIcon: 'dot' })
 const emit = defineEmits<{ retry: [] }>()
 const { t } = useI18n()
 </script>
@@ -27,6 +28,7 @@ const { t } = useI18n()
     <div v-else class="skeleton sb-frame" />
   </div>
   <div v-else-if="error" class="sb-msg sb-error" role="alert">
+    <span class="sb-icon"><Icon name="alert" :size="22" /></span>
     <p class="sb-title">{{ t('state.error_title') }}</p>
     <p class="sb-text">{{ error === 'network' ? t('state.network') : error }}</p>
     <button class="btn btn-s" type="button" @click="emit('retry')">
@@ -34,6 +36,7 @@ const { t } = useI18n()
     </button>
   </div>
   <div v-else-if="empty" class="sb-msg">
+    <span class="sb-icon"><Icon :name="emptyIcon" :size="22" /></span>
     <p class="sb-title">{{ emptyTitle ?? t('state.empty_title') }}</p>
     <p v-if="emptyText" class="sb-text">{{ emptyText }}</p>
     <slot name="empty-action" />
@@ -45,7 +48,7 @@ const { t } = useI18n()
 .sb-loading {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   padding: 6px 0;
 }
 .sb-row {
@@ -53,42 +56,49 @@ const { t } = useI18n()
 }
 .sb-tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
 }
-.sb-tile {
-  aspect-ratio: 16 / 9;
-  border-radius: var(--r-m);
-}
+.sb-tile,
 .sb-frame {
   aspect-ratio: 16 / 9;
   border-radius: var(--r-m);
 }
 .sb-block .sb-frame {
   aspect-ratio: auto;
-  height: 160px;
+  height: 180px;
 }
 .sb-msg {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 6px;
-  padding: 20px 16px;
-  border: 1px dashed var(--line-strong);
+  padding: 40px 24px;
+  text-align: center;
   border-radius: var(--r-m);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+.sb-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 6px;
+  border-radius: var(--r-pill);
+  background: var(--fill-2);
+  color: var(--muted);
 }
 .sb-title {
-  font-weight: 650;
+  font-size: 15px;
+  font-weight: 600;
 }
 .sb-text {
   color: var(--muted);
-  max-width: 60ch;
+  max-width: 46ch;
+  margin-bottom: 8px;
 }
-.sb-error {
-  border-style: solid;
-  border-color: var(--due);
-}
-.sb-error .sb-title {
+.sb-error .sb-icon {
   color: var(--due);
 }
 </style>
